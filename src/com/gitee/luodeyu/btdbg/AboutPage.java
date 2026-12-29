@@ -22,10 +22,14 @@ public class AboutPage extends ScrollView {
 
         TextView title = Ui.text(a, "蓝牙调试助手", 22, Ui.TEXT, true);
         box.addView(title);
-        TextView sub = Ui.text(a, "经典蓝牙 SPP + BLE 调试 + 自定义界面（多布局 / 多控件 / 双指缩放）   V2.1.1", 12, Ui.SUB, false);
+        TextView sub = Ui.text(a, "经典蓝牙 SPP + BLE 调试 + 自定义界面（多布局 / 多控件 / 双指缩放）   V2.1.2", 12, Ui.SUB, false);
         sub.setPadding(0, Ui.dp(a, 4), 0, Ui.dp(a, 12));
         box.addView(sub);
 
+        addCard(box, "零-3、V2.1.2 新功能",
+                "· 关于弹窗底部改为 Gitee 链接：https://gitee.com/luo-deyu/BtDebug\n" +
+                "· 点击链接可直接用浏览器打开仓库；长按弹窗文字可复制链接\n" +
+                "· 包名改为 com.gitee.luodeyu.btdbg（与 Gitee 仓库对应），版本号升至 V2.1.2");
         addCard(box, "零-2、V2.1.1 新功能",
                 "· 默认「摇杆面板」新增一个缩小版信息文本框，放在左上角（缩小显示，不再占满上半屏）\n" +
                 "· 新增默认按钮面板「点击」：停止=Q、前=W、左=A、右=D、后=S，同样带左上角小信息文本框\n" +

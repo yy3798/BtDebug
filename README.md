@@ -186,6 +186,7 @@ if (uartRxFlag) {
 
 | 版本 | 说明 |
 | --- | --- |
+| **v2.1.2** | 包名改为 `com.gitee.luodeyu.btdbg`（对应 Gitee 仓库 https://gitee.com/luo-deyu/BtDebug）；「关于软件」弹窗底部改为 Gitee 链接（点击用浏览器打开，长按复制链接）；版本号升至 2.1.2，versionCode 8 / versionName 2.1.2 |
 | **v2.1.1** | 默认「摇杆面板」左上角新增缩小版信息文本框；新增默认按钮面板「点击」（停止=Q / 前=W / 左=A / 右=D / 后=S + 左上角小信息框）；旧版升级自动一次性补齐；回显按行合并（分包中文拼成一行）、回显文字放大 1.45~1.55 倍加粗着色；改用 release.keystore 正式签名；versionCode 7 / versionName 2.1.1 |
 | **v2.1** | 实验室九宫格替换为「SPP 从机 / BLE 从机 / TCP 客户端」（去掉经典串口、使用教程卡片）；新增三个页面：SPP 从机（`BluetoothServerSocket` 监听 SPP，HEX/ASCII、定时发送）、BLE 从机（`BluetoothGattServer` + `BluetoothLeAdvertiser`，可配服务/特征 UUID，读/写/通知）、TCP 客户端（`Socket` 长连接，HEX/ASCII、定时发送、心跳包）；面板控件支持双指缩放；底部「我的」改名「使用说明」；说明页页脚改为「本软件由y联合AI编写，永久免费使用，仅供学习与调试使用。」；versionCode 6 / versionName 2.1 |
 | **v2.0** | 新增「实验室」九宫格首页；「自定义界面」多布局列表（新建/命名/竖屏横屏/缩略图/重命名/复制/删除，默认自带「摇杆面板」）；新增 5 种控件：信息文本框、电源样式总开关、状态指示灯、圆形按钮、波形绘图组件；设备回传数据分发给面板控件；收发历史回放 |

@@ -18,7 +18,7 @@ Write-Host '== 1. aapt2 compile =='
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile failed' }
 
 Write-Host '== 2. aapt2 link =='
-& "$bt\aapt2.exe" link -o "$build\base.apk" -I $androidJar --manifest "$root\AndroidManifest.xml" -R "$build\res.zip" --java "$build\gen" --min-sdk-version 23 --target-sdk-version 34 --version-code 7 --version-name 2.1.1 --auto-add-overlay
+& "$bt\aapt2.exe" link -o "$build\base.apk" -I $androidJar --manifest "$root\AndroidManifest.xml" -R "$build\res.zip" --java "$build\gen" --min-sdk-version 23 --target-sdk-version 34 --version-code 8 --version-name 2.1.2 --auto-add-overlay
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 
 Write-Host '== 3. javac =='
@@ -57,7 +57,7 @@ if (-not (Test-Path $ks)) {
 }
 
 Write-Host '== 8. apksigner sign =='
-$out = "$root\output\btdbg-v2.1.1.apk"
+$out = "$root\output\btdbg-v2.1.2.apk"
 & "$bt\apksigner.bat" sign --ks $ks --ks-pass "pass:$ksPass" --key-pass "pass:$ksPass" --ks-key-alias $ksAlias --out $out "$build\aligned.apk"
 if ($LASTEXITCODE -ne 0) { throw 'apksigner failed' }
 
