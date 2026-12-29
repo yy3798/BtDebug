@@ -18,7 +18,7 @@ Write-Host '== 1. aapt2 compile =='
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile failed' }
 
 Write-Host '== 2. aapt2 link =='
-& "$bt\aapt2.exe" link -o "$build\base.apk" -I $androidJar --manifest "$root\AndroidManifest.xml" -R "$build\res.zip" --java "$build\gen" --min-sdk-version 23 --target-sdk-version 34 --version-code 4 --version-name 1.3 --auto-add-overlay
+& "$bt\aapt2.exe" link -o "$build\base.apk" -I $androidJar --manifest "$root\AndroidManifest.xml" -R "$build\res.zip" --java "$build\gen" --min-sdk-version 23 --target-sdk-version 34 --version-code 7 --version-name 2.1.1 --auto-add-overlay
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 link failed' }
 
 Write-Host '== 3. javac =='
@@ -47,16 +47,18 @@ Write-Host '== 6. zipalign =='
 & "$bt\zipalign.exe" -f -p 4 "$build\base.apk" "$build\aligned.apk"
 if ($LASTEXITCODE -ne 0) { throw 'zipalign failed' }
 
-Write-Host '== 7. keystore =='
-$ks = "$root\debug.keystore"
+Write-Host '== 7. release keystore =='
+$ks = "$root\release.keystore"
+$ksAlias = 'btdbg-release'
+$ksPass = 'btdbg2026'
 if (-not (Test-Path $ks)) {
-    & "$jdk\bin\keytool.exe" -genkeypair -keystore $ks -storepass android -keypass android -alias btdbg -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=BTDebug, OU=Dev, O=Dev, L=Qingyuan, ST=Guangdong, C=CN"
+    & "$jdk\bin\keytool.exe" -genkeypair -keystore $ks -storepass $ksPass -keypass $ksPass -alias $ksAlias -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=y, OU=BTDebug, O=BTDebug, L=Qingyuan, ST=Guangdong, C=CN"
     if ($LASTEXITCODE -ne 0) { throw 'keytool failed' }
 }
 
 Write-Host '== 8. apksigner sign =='
-$out = "$root\output\btdbg-v1.3.apk"
-& "$bt\apksigner.bat" sign --ks $ks --ks-pass pass:android --key-pass pass:android --ks-key-alias btdbg --out $out "$build\aligned.apk"
+$out = "$root\output\btdbg-v2.1.1.apk"
+& "$bt\apksigner.bat" sign --ks $ks --ks-pass "pass:$ksPass" --key-pass "pass:$ksPass" --ks-key-alias $ksAlias --out $out "$build\aligned.apk"
 if ($LASTEXITCODE -ne 0) { throw 'apksigner failed' }
 
 Write-Host '== 9. verify =='
