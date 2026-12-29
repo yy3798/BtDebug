@@ -4,8 +4,18 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.bluetooth.BluetoothAdapter;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.net.Uri;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.text.style.ForegroundColorSpan;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.os.Build;
@@ -225,12 +235,71 @@ public class MainActivity extends Activity {
         pushOverlay(new TcpClientPage(this));
     }
 
+    private static final String GITEE_URL = "https://gitee.com/luo-deyu/BtDebug";
+
     public void showAboutDialog() {
+        String head = "经典蓝牙 SPP + BLE 调试 + 自定义可视化界面\n\n· V2.1.1：默认「摇杆面板」左上角加小信息框；新增默认按钮面板「点击」（前 W / 后 S / 左 A / 右 D / 停止 Q）\n· v2.1 实验室：自定义界面 / 查找设备 / SPP 从机 / BLE 从机 / TCP 客户端 / 关于软件\n· 自定义界面：可新建多个布局（名称 + 竖屏/横屏），控件支持双指捏合放大缩小\n· 控件：摇杆、矩形按钮、圆形按钮、滑条、电源总开关、状态指示灯、信息文本框、波形绘图\n\n本软件由y联合AI编写，永久免费使用，仅供学习与调试使用。\nGitee链接：";
+        final String url = GITEE_URL;
+        SpannableStringBuilder sb = new SpannableStringBuilder(head);
+        int start = sb.length();
+        sb.append(url);
+        int end = sb.length();
+        sb.setSpan(new ClickableSpan() {
+            @Override
+            public void onClick(View widget) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception e) {
+                    toast("没有可用的浏览器");
+                }
+            }
+
+            @Override
+            public void updateDrawState(TextPaint ds) {
+                super.updateDrawState(ds);
+                ds.setColor(0xFF22D3EE);
+                ds.setUnderlineText(true);
+            }
+        }, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.setSpan(new ForegroundColorSpan(0xFF22D3EE), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        final TextView tv = new TextView(this);
+        tv.setText(sb);
+        tv.setTextSize(14);
+        tv.setTextColor(0xFFE6EDF7);
+        tv.setLineSpacing(4, 1.0f);
+        tv.setMovementMethod(LinkMovementMethod.getInstance());
+        tv.setHighlightColor(0x3322D3EE);
+        tv.setPadding(dp(20), dp(8), dp(20), dp(8));
+        tv.setLongClickable(true);
+        tv.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                try {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        cm.setPrimaryClip(ClipData.newPlainText("Gitee链接", url));
+                        toast("Gitee链接已复制");
+                        return true;
+                    }
+                } catch (Exception ignored) {
+                }
+                return false;
+            }
+        });
+
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(tv);
+
         new AlertDialog.Builder(this)
                 .setTitle("蓝牙调试助手 V2.1.1")
-                .setMessage("经典蓝牙 SPP + BLE 调试 + 自定义可视化界面\n\n· V2.1.1：默认「摇杆面板」左上角加小信息框；新增默认按钮面板「点击」（前 W / 后 S / 左 A / 右 D / 停止 Q）\n· v2.1 实验室：自定义界面 / 查找设备 / SPP 从机 / BLE 从机 / TCP 客户端 / 关于软件\n· 自定义界面：可新建多个布局（名称 + 竖屏/横屏），控件支持双指捏合放大缩小\n· 控件：摇杆、矩形按钮、圆形按钮、滑条、电源总开关、状态指示灯、信息文本框、波形绘图\n\n本软件由y联合AI编写，永久免费使用，仅供学习与调试使用。\n包名：com.gitee.luodeyu.btdbg")
+                .setView(sv)
                 .setPositiveButton("知道了", null)
                 .show();
+    }
+
+    private int dp(int v) {
+        return (int) (v * getResources().getDisplayMetrics().density + 0.5f);
     }
 
     /** 全屏沉浸：隐藏底部导航栏与系统状态栏 */
