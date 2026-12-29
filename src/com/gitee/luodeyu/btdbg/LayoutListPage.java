@@ -1,4 +1,4 @@
-package com.btdebug.assistant;
+package com.gitee.luodeyu.btdbg;
 
 import android.app.AlertDialog;
 import android.content.Context;

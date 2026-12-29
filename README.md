@@ -86,7 +86,7 @@ BluetoothDebugger/
 ├── build.ps1                        # Windows 一键构建（aapt2 + javac + d8 + zipalign + apksigner）
 ├── res/values/strings.xml           # 应用名
 ├── res/mipmap-*/ic_launcher.png     # 启动图标
-├── src/com/btdebug/assistant/
+├── src/com/gitee/luodeyu/btdbg/
 │   ├── MainActivity.java            # 主界面：底部 4 Tab、覆盖页栈、权限、发送、RX 分发、收发历史、沉浸式全屏
 │   ├── BtClassic.java               # 经典蓝牙 SPP 客户端
 │   ├── BleClient.java               # BLE 客户端（扫描/连接/服务/读写/通知/写入队列）

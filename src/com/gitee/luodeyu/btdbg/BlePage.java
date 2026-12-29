@@ -1,4 +1,4 @@
-package com.btdebug.assistant;
+package com.gitee.luodeyu.btdbg;
 
 import android.bluetooth.BluetoothDevice;
 import android.graphics.Typeface;

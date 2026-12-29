@@ -1,4 +1,4 @@
-package com.btdebug.assistant;
+package com.gitee.luodeyu.btdbg;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.CharsetDecoder;

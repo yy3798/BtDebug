@@ -1,4 +1,4 @@
-package com.btdebug.assistant;
+package com.gitee.luodeyu.btdbg;
 
 import android.Manifest;
 import android.bluetooth.BluetoothAdapter;

@@ -1,4 +1,4 @@
-package com.btdebug.assistant;
+package com.gitee.luodeyu.btdbg;
 
 import android.Manifest;
 import android.app.Activity;
@@ -228,7 +228,7 @@ public class MainActivity extends Activity {
     public void showAboutDialog() {
         new AlertDialog.Builder(this)
                 .setTitle("蓝牙调试助手 V2.1.1")
-                .setMessage("经典蓝牙 SPP + BLE 调试 + 自定义可视化界面\n\n· V2.1.1：默认「摇杆面板」左上角加小信息框；新增默认按钮面板「点击」（前 W / 后 S / 左 A / 右 D / 停止 Q）\n· v2.1 实验室：自定义界面 / 查找设备 / SPP 从机 / BLE 从机 / TCP 客户端 / 关于软件\n· 自定义界面：可新建多个布局（名称 + 竖屏/横屏），控件支持双指捏合放大缩小\n· 控件：摇杆、矩形按钮、圆形按钮、滑条、电源总开关、状态指示灯、信息文本框、波形绘图\n\n本软件由y联合AI编写，永久免费使用，仅供学习与调试使用。\n包名：com.btdebug.assistant")
+                .setMessage("经典蓝牙 SPP + BLE 调试 + 自定义可视化界面\n\n· V2.1.1：默认「摇杆面板」左上角加小信息框；新增默认按钮面板「点击」（前 W / 后 S / 左 A / 右 D / 停止 Q）\n· v2.1 实验室：自定义界面 / 查找设备 / SPP 从机 / BLE 从机 / TCP 客户端 / 关于软件\n· 自定义界面：可新建多个布局（名称 + 竖屏/横屏），控件支持双指捏合放大缩小\n· 控件：摇杆、矩形按钮、圆形按钮、滑条、电源总开关、状态指示灯、信息文本框、波形绘图\n\n本软件由y联合AI编写，永久免费使用，仅供学习与调试使用。\n包名：com.gitee.luodeyu.btdbg")
                 .setPositiveButton("知道了", null)
                 .show();
     }
